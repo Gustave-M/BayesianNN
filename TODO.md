@@ -1,9 +1,11 @@
 # BayesianNN — Roadmap
 
-Current state: scalar `BayesValue` engine + `BayesMLP` on top of it + ELBO
-loss (`micrograd/losses.py`) all landed, with pytest coverage (44 tests).
-`Value` gained `exp` / `log` ops so BCE-with-logits is built as plain
-Value arithmetic. Ready for training loop on XOR (item 3).
+Current state: scalar `BayesValue` engine + `BayesMLP` + ELBO loss +
+XOR training notebook (`xor_comparison.ipynb`) all landed, with pytest
+coverage (44 tests). The notebook compares a deterministic MLP and a
+Bayesian MLP on XOR, visualises how BNN uncertainty collapses during
+training, and does weight-distribution comparison. Both models reach
+4/4 accuracy with the tuned `KL_WEIGHT = 0.01`.
 
 ## Next steps
 
@@ -15,12 +17,17 @@ Value arithmetic. Ready for training loop on XOR (item 3).
       `elbo(y_pred, y_true, model, kl_weight)` returning
       NLL (BCE from sigmoid, or MSE) + `kl_weight * model.kl()`.
       Document the `1 / num_batches` KL re-weighting.
-- [ ] **3. XOR training loop** (`train_xor.py` or `main.py`):
-      4-point dataset, manual SGD updating `mu` and `rho` separately,
-      per-epoch NLL / KL split logged.
-- [ ] **4. Uncertainty demo**: after training, K=100 stochastic forward
-      passes over a 2D grid; plot mean prediction and predictive std.
-      Low std near training points, higher std far away = goal met.
+- [x] **3. XOR training loop** — delivered as `xor_comparison.ipynb` at
+      repo root. Trains both deterministic `MLP` and `BayesMLP` on the
+      4-point XOR dataset with manual SGD, logs NLL/KL/ELBO separately
+      per epoch, snapshots `(mu, rho)` every 50 epochs for uncertainty
+      analysis.
+- [x] **4. Uncertainty demo** — delivered inside `xor_comparison.ipynb`:
+      at every checkpoint, 50 MC forward passes over a 20×20 grid in
+      `[-0.5, 1.5]²` produce heatmaps of mean P(y=1) and predictive std,
+      plus a line plot of mean-grid-std over epochs showing uncertainty
+      collapse. (K=100 was the originally-planned sample count; K=50 was
+      used for runtime; swap at will.)
 - [ ] **5. README / notes**: short write-up of reparameterization +
       ELBO + closed-form Gaussian KL, with Blundell 2015 reference.
 
