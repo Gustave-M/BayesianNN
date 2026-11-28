@@ -27,3 +27,7 @@ The `micrograd/` package has two parallel tracks:
 - **`bayesnn.py`** — Bayesian MLP (`BayesNeuron`, `BayesLayer`, `BayesMLP`) using PyTorch tensors. This is the main implementation.
 
 `BayesNeuron` holds `w_mu`, `w_rho`, `b_mu`, `b_rho` as plain `torch` tensors (not `nn.Parameter` yet — gradient tracking is not wired up). `softplus(rho)` is used to enforce positive std. Training/backprop infrastructure is still TODO.
+
+## Roadmap
+
+See `TODO.md` for the working checklist. Next step: refactor `bayesnn.py` off `torch` onto `BayesValue`.
