@@ -20,13 +20,15 @@ uv sync                 # Install dependencies from lockfile
 
 ## Architecture
 
-The `micrograd/` package has two parallel tracks:
+The `micrograd/` package:
 
-- **`engine.py`** — Scalar autograd engine (`Value` class). Pure Python, no PyTorch. Borrowed from Karpathy's micrograd.
+- **`engine.py`** — Scalar autograd engine (`Value` class). Pure Python, no PyTorch. Borrowed from Karpathy's micrograd; `exp` / `log` ops added locally. Do not reformat the rest of this file (vendored).
 - **`nn.py`** — Standard MLP (`Neuron`, `Layer`, `MLP`) built on `Value`. Used as reference implementation.
-- **`bayesnn.py`** — Bayesian MLP (`BayesNeuron`, `BayesLayer`, `BayesMLP`) using PyTorch tensors. This is the main implementation.
+- **`bayesengine.py`** — `BayesValue`: a scalar Bayesian parameter holding `(mu, rho)` with its own `grad_mu` / `grad_rho`. Provides `.sample()` (reparameterization trick → `Value`) and `.kl_to_standard_normal()` (closed-form KL against `N(0, 1)` → `Value`). Not a subclass of `Value`; no arithmetic operators.
+- **`bayesnn.py`** — Bayesian MLP (`BayesNeuron`, `BayesLayer`, `BayesMLP`) built on `BayesValue` + `Value`. Pure Python, no `torch`. Blundell init (`mu ~ U(-1, 1)`, `rho = -3.0`). Last layer linear (logits).
+- **`losses.py`** — `bce_with_logits` and `elbo` built from `Value` arithmetic (no custom `_backward`).
 
-`BayesNeuron` holds `w_mu`, `w_rho`, `b_mu`, `b_rho` as plain `torch` tensors (not `nn.Parameter` yet — gradient tracking is not wired up). `softplus(rho)` is used to enforce positive std. Training/backprop infrastructure is still TODO.
+Training loop and uncertainty demo for XOR live in `xor_comparison.ipynb` at the repo root.
 
 ## Roadmap
 
