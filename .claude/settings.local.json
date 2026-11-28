@@ -1,0 +1,21 @@
+{
+  "agent": "manager",
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Edit",
+      "Write",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(rm -rf:*)",
+      "Bash(sudo:*)",
+      "Edit(//c/Users/Gustave/Desktop/CODE/KU-LEUVEN/ROBOT-AI/ourFork/robotai-team3/**)"
+    ],
+    "additionalDirectories": [
+      "C:/Users/Gustave/Desktop/CODE/KU-LEUVEN/ROBOT-AI/ourFork/robotai-team3"
+    ]
+  }
+}
